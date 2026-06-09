@@ -1,0 +1,14 @@
+{
+  "name": "100-travel-e2e",
+  "version": "1.0.0",
+  "description": "E2E tests for 100种不可思议旅行",
+  "type": "module",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0"
+  }
+}

@@ -1,0 +1,110 @@
+/* ============================================================
+ * 100种不可思议旅行 — Global Styles
+ * Z-Gen Aesthetic: Soft-Bold, Glassmorphism, Micro-animations
+ * ============================================================ */
+
+/* Google Fonts — must be first to avoid @import ordering issues */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+ * 🧠 SUPER POWERS — Base Layer Color Psychology
+ *
+ * Background: warm ivory (#FFFBF5) instead of pure white —
+ * reduces eye strain and evokes "paper" texture, subconsciously
+ * associating with travel journals and handwritten memories.
+ *
+ * Text: #1a1a2e (deep navy) instead of pure black —
+ * softer contrast, modern feel, better readability on screens.
+ * ============================================================ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#FFFBF5] text-[#1a1a2e] font-sans m-0;
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(124, 58, 237, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 100%, rgba(236, 72, 153, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Custom scrollbar — thin, rounded, emotion-purple */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(124, 58, 237, 0.2);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 58, 237, 0.4);
+  }
+}
+
+/* ============================================================
+ * Reusable Component Classes
+ * ============================================================ */
+
+@layer components {
+  /* Glass card — the signature Z-gen container */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/80 rounded-3xl shadow-lg;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300
+           hover:shadow-xl hover:-translate-y-1 hover:bg-white/85;
+  }
+
+  .glass-card-hover:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Emotion pill — the core UI atom of the entire app */
+  .emotion-pill {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full
+           text-sm font-semibold transition-all duration-200
+           cursor-pointer select-none;
+  }
+
+  .emotion-pill-active {
+    @apply emotion-pill text-white scale-105;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Gradient text for hero moments */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200
+           bg-[length:200%_100%] animate-shimmer rounded-xl;
+  }
+}
+
+/* ============================================================
+ * Animation Utilities for staggered grid reveal
+ * ============================================================ */
+
+@layer utilities {
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
